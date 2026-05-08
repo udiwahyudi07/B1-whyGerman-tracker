@@ -1,0 +1,62 @@
+{
+  "name": "B1 German Tracker - 60 Hari Menuju B1",
+  "short_name": "B1 Tracker",
+  "description": "Aplikasi tracking intensive untuk belajar German B1 dalam 60 hari",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%231e40af' width='192' height='192'/><text x='50%' y='50%' font-size='100' dy='.3em' fill='white' text-anchor='middle' font-weight='bold' font-family='Arial'>B1</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%231e40af' width='512' height='512'/><text x='50%' y='50%' font-size='280' dy='.3em' fill='white' text-anchor='middle' font-weight='bold' font-family='Arial'>B1</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%230f172a' width='540' height='720'/><rect fill='%231e3a8a' width='540' height='100'/><text x='20' y='60' font-size='28' fill='white' font-weight='bold'>B1 Tracker</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Belajar Hari Ini",
+      "short_name": "Hari Ini",
+      "description": "Buka tugas harian untuk belajar",
+      "url": "/?tab=daily",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><circle cx='48' cy='48' r='48' fill='%2310b981'/><text x='50%' y='50%' font-size='50' dy='.3em' fill='white' text-anchor='middle' font-weight='bold'>📅</text></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Lihat Progress",
+      "short_name": "Progress",
+      "description": "Lihat progres keseluruhan belajar",
+      "url": "/?tab=dashboard",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><circle cx='48' cy='48' r='48' fill='%233b82f6'/><text x='50%' y='50%' font-size='50' dy='.3em' fill='white' text-anchor='middle' font-weight='bold'>📊</text></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

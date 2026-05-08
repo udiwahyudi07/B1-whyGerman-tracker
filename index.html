@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="B1 Tracker">
+    <meta name="description" content="Aplikasi tracking intensive untuk belajar German B1 dalam 60 hari dengan Goethe-Institut certification">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%231e40af' width='192' height='192'/><text x='50%' y='50%' font-size='100' dy='.3em' fill='white' text-anchor='middle' font-weight='bold' font-family='Arial'>B1</text></svg>">
+    <title>B1 German Tracker - 60 Hari Menuju B1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #f8fafc;
+            --text-muted: #cbd5e1;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-box {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid var(--primary-light);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .header-title h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header-title p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .header-date {
+            text-align: right;
+        }
+
+        .header-date p:first-child {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .header-date p:last-child {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: rgba(15, 23, 42, 0.6);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 80px;
+            z-index: 30;
+            overflow-x: auto;
+        }
+
+        nav button {
+            flex: 1;
+            min-width: 120px;
+            padding: 0.75rem 1rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        nav button:hover {
+            color: var(--text);
+        }
+
+        nav button.active {
+            color: var(--primary-light);
+            border-bottom-color: var(--primary-light);
+        }
+
+        /* MAIN CONTENT */
+        main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARDS */
+        .card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--primary-light);
+            background: rgba(30, 41, 59, 1);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* PROGRESS BARS */
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-item {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .progress-label-text {
+            font-weight: 600;
+        }
+
+        .progress-label-number {
+            color: var(--text-muted);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-fill.vocab { background: linear-gradient(90deg, #10b981, #059669); }
+        .progress-fill.grammar { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
+        .progress-fill.speaking { background: linear-gradient(90deg, #f59e0b, #d97706); }
+
+        /* DAILY TRACKER */
+        .daily-tasks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .task-box {
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .task-box:hover {
+            border-color: var(--primary-light);
+            background: rgba(30, 41, 59, 1);
+        }
+
+        .task-box.completed {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .task-time {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .task-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .task-description {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .task-icon {
+            font-size: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .task-check {
+            display: inline-block;
+            width: 1.5rem;
+            height: 1.5rem;
+            border: 2px solid currentColor;
+            border-radius: 4px;
+            margin-top: 0.75rem;
+        }
+
+        .task-box.completed .task-check {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        /* FORMS */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: rgba(30, 41, 59, 0.8);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* VOCAB TABLE */
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .vocab-table th {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .vocab-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .vocab-table tr:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .vocab-word {
+            font-weight: 600;
+            color: var(--primary-light);
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+
+        /* LIST */
+        .item-list {
+            list-style: none;
+        }
+
+        .item-list li {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-list li:hover {
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        /* REWARDS */
+        .reward-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .reward-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .reward-card.unlocked {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .reward-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .reward-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .reward-description {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .reward-progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .reward-progress-bar {
+            height: 100%;
+            background: var(--primary-light);
+            transition: width 0.3s;
+        }
+
+        /* PWA BANNER */
+        .pwa-banner {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pwa-banner.show {
+            display: flex;
+        }
+
+        .pwa-banner p {
+            color: var(--success);
+            font-size: 0.9rem;
+        }
+
+        .pwa-banner button {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.3rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            nav button {
+                min-width: 100px;
+                font-size: 0.8rem;
+            }
+
+            .progress-grid,
+            .daily-tasks,
+            .stats-grid,
+            .reward-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Install prompt */
+        #installPrompt {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- PWA INSTALL BANNER -->
+    <div class="pwa-banner" id="pwaBanner">
+        <p>📱 Instal aplikasi untuk akses lebih cepat!</p>
+        <button onclick="installApp()">Install</button>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-box">📚</div>
+                    <div class="header-title">
+                        <h1>B1 German Tracker</h1>
+                        <p>60 Hari Menuju B1 Goethe-Institut</p>
+                    </div>
+                </div>
+                <div class="header-date">
+                    <p id="currentDate"></p>
+                    <p id="dayCounter"></p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container" style="display: flex; gap: 0.5rem; overflow-x: auto;">
+            <button class="nav-btn active" data-tab="dashboard">📊 Dashboard</button>
+            <button class="nav-btn" data-tab="daily">📅 Hari Ini</button>
+            <button class="nav-btn" data-tab="vocab">📚 Kosakata</button>
+            <button class="nav-btn" data-tab="grammar">📖 Tata Bahasa</button>
+            <button class="nav-btn" data-tab="speaking">🎤 Speaking</button>
+            <button class="nav-btn" data-tab="rewards">🏆 Rewards</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section active">
+            <h2 class="card-title" style="font-size: 1.3rem; margin-bottom: 1.5rem;">📊 Progres Keseluruhan</h2>
+            
+            <div class="progress-grid">
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span class="progress-label-text">📚 Kosakata</span>
+                        <span class="progress-label-number"><span id="vocabCurrent">0</span>/3500</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill vocab" id="vocabFill" style="width: 0%"></div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Target: 60 kata/hari</p>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span class="progress-label-text">📖 Tata Bahasa</span>
+                        <span class="progress-label-number"><span id="grammarCurrent">0</span>/20</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill grammar" id="grammarFill" style="width: 0%"></div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Pola yang sudah dipelajari</p>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span class="progress-label-text">🎤 Speaking</span>
+                        <span class="progress-label-number"><span id="speakingCurrent">0</span>/12</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill speaking" id="speakingFill" style="width: 0%"></div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Target: 2x/minggu</p>
+                </div>
+            </div>
+
+            <h2 class="card-title" style="font-size: 1.3rem; margin-bottom: 1.5rem; margin-top: 2rem;">📈 Statistik Mingguan</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number" id="weeklyVocab">0</div>
+                    <div class="stat-label">Kata Minggu Ini</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="weeklyDays">0</div>
+                    <div class="stat-label">Hari Belajar</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="weeklyHours">0</div>
+                    <div class="stat-label">Jam Belajar</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="weeklyStreak">0</div>
+                    <div class="stat-label">Konsistensi (hari)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAILY TRACKER -->
+        <section id="daily" class="section">
+            <h2 class="card-title" style="font-size: 1.3rem; margin-bottom: 2rem;">📅 Tugas Hari Ini</h2>
+
+            <div class="daily-tasks">
+                <div class="task-box" data-task="morning">
+                    <div class="task-time">🌅 PAGI (7:00-7:50)</div>
+                    <div class="task-title">Kosakata + Grammar</div>
+                    <div class="task-description">50 kata baru + 1 pola grammar + 5 kalimat</div>
+                    <div class="task-icon">📚</div>
+                    <div class="task-check"></div>
+                </div>
+
+                <div class="task-box" data-task="afternoon">
+                    <div class="task-time">☀️ SIANG (4:15-4:30)</div>
+                    <div class="task-title">Review Cepat</div>
+                    <div class="task-description">Tulis ulang 5 kalimat dari pagi, lihat dari memory</div>
+                    <div class="task-icon">✏️</div>
+                    <div class="task-check"></div>
+                </div>
+
+                <div class="task-box" data-task="evening">
+                    <div class="task-time">🌙 MALAM (7:30-8:00)</div>
+                    <div class="task-title">Speaking Drill</div>
+                    <div class="task-description">Bicara keras / record suara 5 kata baru</div>
+                    <div class="task-icon">🎤</div>
+                    <div class="task-check"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">✏️ Input Kosakata Hari Ini</h3>
+                <form id="vocabForm">
+                    <div class="form-group">
+                        <label>Kata (Deutsch)</label>
+                        <input type="text" id="vocabWord" placeholder="z.B. das Recht" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Artinya (Bahasa Indonesia)</label>
+                        <input type="text" id="vocabMeaning" placeholder="hak, kebenaran" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contoh Kalimat</label>
+                        <textarea id="vocabExample" placeholder="z.B. Ich habe das Recht, meine Meinung zu sagen."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="vocabCategory">
+                            <option value="daily">Daily Life</option>
+                            <option value="work">Pekerjaan</option>
+                            <option value="education">Pendidikan</option>
+                            <option value="environment">Lingkungan</option>
+                            <option value="opinion">Opini</option>
+                            <option value="other">Lainnya</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success">➕ Tambah Kata</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">📖 Input Pola Grammar</h3>
+                <form id="grammarForm">
+                    <div class="form-group">
+                        <label>Pola Grammar (nama)</label>
+                        <input type="text" id="grammarName" placeholder="z.B. Relativsätze (Relative Clauses)" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Penjelasan</label>
+                        <textarea id="grammarDesc" placeholder="Jelaskan aturan/pola ini..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Contoh (pisahkan dengan Enter)</label>
+                        <textarea id="grammarExamples" placeholder="Der Mann, der hier sitzt...&#10;Das Buch, das ich las..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">➕ Tambah Pola</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- VOCABULARY -->
+        <section id="vocab" class="section">
+            <h2 class="card-title" style="font-size: 1.3rem; margin-bottom: 1.5rem;">📚 Daftar Kosakata</h2>
+
+            <div class="card">
+                <div style="margin-bottom: 1rem;">
+                    <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Total: <strong id="totalVocabCount">0</strong> kata</p>
+                    <input type="text" id="vocabSearch" placeholder="Cari kata..." style="width: 100%; padding: 0.75rem; background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border); border-radius: 0.5rem; color: var(--text);">
+                </div>
+                <table class="vocab-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 25%">Deutsch</th>
+                            <th style="width: 25%">Bahasa</th>
+                            <th style="width: 35%">Contoh</th>
+                            <th style="width: 15%">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vocabTableBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2rem;">Belum ada kosakata. Mulai input dari tab "Hari Ini"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- GRAMMAR -->
+        <section id="grammar" class="section">
+            <h2 class="card-title" style="font-size: 1.3rem; margin-bottom: 1.5rem;">📖 Pola Tata Bahasa</h2>
+
+            <div id="grammarList">
+                <p style="color: var(--text-muted); text-align: center; padding: 2rem;">Belum ada pola. Mulai input dari tab "Hari Ini"</p>
+            </div>
+        </section>
+
+        <!-- SPEAKING -->
+        <section id="speaking" class="section">
+            <h2 class="card-title" style="font-size: 1.3rem; margin-bottom: 1.5rem;">🎤 Latihan Speaking</h2>
+
+            <div class="card">
+                <h3 class="card-title">➕ Catat Sesi Speaking</h3>
+                <form id="speakingForm">
+                    <div class="form-group">
+                        <label>Durasi (menit)</label>
+                        <input type="number" id="speakingDuration" placeholder="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Topik Pembahasan</label>
+                        <input type="text" id="speakingTopic" placeholder="z.B. Meine Familie, Umweltschutz" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Partner/Metode</label>
+                        <input type="text" id="speakingPartner" placeholder="z.B. Teman Ahmad, iTalki tutor, Tandem app">
+                    </div>
+                    <div class="form-group">
+                        <label>Catatan / Kesulitan</label>
+                        <textarea id="speakingNotes" placeholder="Apa yang terasa sulit? Apa yang lancar?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">✅ Catat Sesi</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">📋 Riwayat Speaking</h3>
+                <ul class="item-list" id="speakingList">
+                    <li style="border: none; background: none; padding: 0;">
+                        <p style="color: var(--text-muted);">Belum ada sesi. Mulai speaking practice sekarang!</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- REWARDS -->
+        <section id="rewards" class="section">
+            <h2 class="card-title" style="font-size: 1.3rem; margin-bottom: 1.5rem;">🏆 Reward System</h2>
+
+            <div class="reward-grid">
+                <div class="reward-card" id="reward-vocab">
+                    <div class="reward-icon">📚</div>
+                    <div class="reward-name">Word Master</div>
+                    <div class="reward-description">Hapal 500 kata</div>
+                    <div class="reward-progress">
+                        <div class="reward-progress-bar" style="width: 0%"></div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                        <span id="rewardVocabProgress">0</span>/500
+                    </p>
+                </div>
+
+                <div class="reward-card" id="reward-grammar">
+                    <div class="reward-icon">🧠</div>
+                    <div class="reward-name">Grammar Expert</div>
+                    <div class="reward-description">Kuasai 15 pola grammar</div>
+                    <div class="reward-progress">
+                        <div class="reward-progress-bar" style="width: 0%"></div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                        <span id="rewardGrammarProgress">0</span>/15
+                    </p>
+                </div>
+
+                <div class="reward-card" id="reward-consistency">
+                    <div class="reward-icon">🔥</div>
+                    <div class="reward-name">Konsistensi</div>
+                    <div class="reward-description">Belajar 7 hari berturut-turut</div>
+                    <div class="reward-progress">
+                        <div class="reward-progress-bar" style="width: 0%"></div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                        <span id="rewardStreakProgress">0</span>/7
+                    </p>
+                </div>
+
+                <div class="reward-card" id="reward-speaking">
+                    <div class="reward-icon">🎤</div>
+                    <div class="reward-name">Speaking Champion</div>
+                    <div class="reward-description">10 sesi speaking practice</div>
+                    <div class="reward-progress">
+                        <div class="reward-progress-bar" style="width: 0%"></div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                        <span id="rewardSpeakingProgress">0</span>/10
+                    </p>
+                </div>
+
+                <div class="reward-card" id="reward-milestone">
+                    <div class="reward-icon">🎯</div>
+                    <div class="reward-name">B1 Ready</div>
+                    <div class="reward-description">Selesaikan 60 hari training</div>
+                    <div class="reward-progress">
+                        <div class="reward-progress-bar" style="width: 0%"></div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                        <span id="rewardMilestoneProgress">0</span>/60
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">💡 Tips Motivasi</h3>
+                <ul style="list-style: disc; margin-left: 1.5rem; color: var(--text-muted); line-height: 1.8;">
+                    <li>Setiap 50 kata → izin scrolling sosmed 10 menit guilt-free</li>
+                    <li>Setiap pola grammar selesai → bisa cycling santai 1 jam</li>
+                    <li>Konsisten 7 hari → reward favorit (vaping, favorite snack)</li>
+                    <li>Selesai minggu → review dengan teman + celebrate</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>💪 B1 German Tracker | Target: Ujian Goethe-Institut dalam 60 hari</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">📱 Aplikasi ini berfungsi offline. Data tersimpan aman di HP Anda.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('✅ Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed:', err));
+        }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('pwaBanner').classList.add('show');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            document.getElementById('pwaBanner').classList.remove('show');
+            console.log('✅ PWA installed');
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('✅ User accepted the install prompt');
+                        deferredPrompt = null;
+                    }
+                });
+            }
+        }
+
+        // Data Management
+        const APP = {
+            startDate: localStorage.getItem('b1_start_date') || new Date().toISOString().split('T')[0],
+            vocab: JSON.parse(localStorage.getItem('b1_vocab') || '[]'),
+            grammar: JSON.parse(localStorage.getItem('b1_grammar') || '[]'),
+            speaking: JSON.parse(localStorage.getItem('b1_speaking') || '[]'),
+            daily: JSON.parse(localStorage.getItem('b1_daily') || '{}'),
+
+            save() {
+                localStorage.setItem('b1_start_date', this.startDate);
+                localStorage.setItem('b1_vocab', JSON.stringify(this.vocab));
+                localStorage.setItem('b1_grammar', JSON.stringify(this.grammar));
+                localStorage.setItem('b1_speaking', JSON.stringify(this.speaking));
+                localStorage.setItem('b1_daily', JSON.stringify(this.daily));
+            }
+        };
+
+        // Initialize
+        function init() {
+            updateHeader();
+            updateDashboard();
+            attachEventListeners();
+        }
+
+        function updateHeader() {
+            const today = new Date();
+            const startDate = new Date(APP.startDate);
+            const daysPassed = Math.floor((today - startDate) / (1000 * 60 * 60 * 24)) + 1;
+
+            document.getElementById('currentDate').textContent = today.toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            document.getElementById('dayCounter').textContent = `Hari ${daysPassed} dari 60`;
+        }
+
+        function updateDashboard() {
+            // Progress
+            const vocabCount = APP.vocab.length;
+            const grammarCount = APP.grammar.length;
+            const speakingCount = APP.speaking.length;
+
+            const vocabPercent = (vocabCount / 3500) * 100;
+            const grammarPercent = (grammarCount / 20) * 100;
+            const speakingPercent = (speakingCount / 12) * 100;
+
+            document.getElementById('vocabCurrent').textContent = vocabCount;
+            document.getElementById('grammarCurrent').textContent = grammarCount;
+            document.getElementById('speakingCurrent').textContent = speakingCount;
+
+            document.getElementById('vocabFill').style.width = Math.min(vocabPercent, 100) + '%';
+            document.getElementById('grammarFill').style.width = Math.min(grammarPercent, 100) + '%';
+            document.getElementById('speakingFill').style.width = Math.min(speakingPercent, 100) + '%';
+
+            // Weekly stats
+            const today = new Date();
+            const weekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+
+            const weeklyVocab = APP.vocab.filter(v => {
+                const d = new Date(v.date);
+                return d >= weekAgo && d <= today;
+            }).length;
+
+            const booksRead = new Set(APP.daily && Object.keys(APP.daily).filter(d => {
+                const date = new Date(d);
+                return date >= weekAgo && date <= today;
+            })).size;
+
+            document.getElementById('weeklyVocab').textContent = weeklyVocab;
+            document.getElementById('weeklyDays').textContent = booksRead;
+            document.getElementById('weeklyHours').textContent = Math.round(booksRead * 1.75);
+            document.getElementById('weeklyStreak').textContent = calculateStreak();
+
+            // Update rewards
+            updateRewards(vocabCount, grammarCount, speakingCount);
+
+            // Update vocab table
+            updateVocabTable();
+
+            // Update grammar list
+            updateGrammarList();
+
+            // Update speaking list
+            updateSpeakingList();
+        }
+
+        function calculateStreak() {
+            let streak = 0;
+            let current = new Date();
+            
+            while (true) {
+                const dateStr = current.toISOString().split('T')[0];
+                const dayData = APP.daily[dateStr];
+                
+                if (!dayData || (!dayData.morning && !dayData.afternoon && !dayData.evening)) {
+                    break;
+                }
+                
+                streak++;
+                current.setDate(current.getDate() - 1);
+            }
+            
+            return streak;
+        }
+
+        function updateRewards(vocab, grammar, speaking) {
+            const rewards = [
+                { id: 'vocab', current: vocab, target: 500 },
+                { id: 'grammar', current: grammar, target: 15 },
+                { id: 'consistency', current: calculateStreak(), target: 7 },
+                { id: 'speaking', current: speaking, target: 10 },
+                { id: 'milestone', current: Math.floor((new Date() - new Date(APP.startDate)) / (1000 * 60 * 60 * 24)) + 1, target: 60 }
+            ];
+
+            rewards.forEach(r => {
+                const percent = Math.min((r.current / r.target) * 100, 100);
+                const card = document.getElementById(`reward-${r.id}`);
+                const bar = card.querySelector('.reward-progress-bar');
+                const progress = card.querySelector('p > span:first-child');
+
+                bar.style.width = percent + '%';
+                progress.textContent = r.current;
+
+                if (r.current >= r.target) {
+                    card.classList.add('unlocked');
+                }
+            });
+        }
+
+        function updateVocabTable() {
+            const tbody = document.getElementById('vocabTableBody');
+            const count = document.getElementById('totalVocabCount');
+
+            count.textContent = APP.vocab.length;
+
+            if (APP.vocab.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2rem;">Belum ada kosakata</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = APP.vocab.map(v => `
+                <tr>
+                    <td><span class="vocab-word">${v.word}</span></td>
+                    <td>${v.meaning}</td>
+                    <td style="font-size: 0.85rem; color: var(--text-muted);">${v.example || '-'}</td>
+                    <td>
+                        <button class="btn btn-danger btn-small" onclick="deleteVocab(${v.id})">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateGrammarList() {
+            const list = document.getElementById('grammarList');
+
+            if (APP.grammar.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 2rem;">Belum ada pola grammar</p>';
+                return;
+            }
+
+            list.innerHTML = APP.grammar.map(g => `
+                <div class="card">
+                    <h3 class="card-title">${g.name}</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">${g.description}</p>
+                    <div style="background: rgba(30, 41, 59, 0.5); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                        ${g.examples.map(ex => `<p style="font-family: monospace; margin-bottom: 0.5rem; color: var(--primary-light);">→ ${ex}</p>`).join('')}
+                    </div>
+                    <button class="btn btn-danger btn-small" onclick="deleteGrammar(${g.id})">Hapus</button>
+                </div>
+            `).join('');
+        }
+
+        function updateSpeakingList() {
+            const list = document.getElementById('speakingList');
+
+            if (APP.speaking.length === 0) {
+                list.innerHTML = '<li style="border: none; background: none; padding: 0;"><p style="color: var(--text-muted);">Belum ada sesi speaking</p></li>';
+                return;
+            }
+
+            list.innerHTML = APP.speaking.map(s => `
+                <li>
+                    <div>
+                        <strong>${s.topic}</strong> (${s.duration} menit)
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">
+                            ${s.partner} • ${new Date(s.date).toLocaleDateString('id-ID')}
+                        </p>
+                        ${s.notes ? `<p style="font-size: 0.85rem; margin-top: 0.25rem;">${s.notes}</p>` : ''}
+                    </div>
+                    <button class="btn btn-danger btn-small" onclick="deleteSpeaking(${s.id})">Hapus</button>
+                </li>
+            `).join('');
+        }
+
+        function attachEventListeners() {
+            // Tab navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                    document.getElementById(btn.dataset.tab).classList.add('active');
+                });
+            });
+
+            // Daily task toggle
+            document.querySelectorAll('.task-box').forEach(box => {
+                box.addEventListener('click', () => {
+                    const task = box.dataset.task;
+                    const today = new Date().toISOString().split('T')[0];
+
+                    if (!APP.daily[today]) APP.daily[today] = {};
+                    APP.daily[today][task] = !APP.daily[today][task];
+
+                    box.classList.toggle('completed');
+                    APP.save();
+                    updateDashboard();
+                });
+            });
+
+            // Vocab form
+            document.getElementById('vocabForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const word = document.getElementById('vocabWord').value;
+                const meaning = document.getElementById('vocabMeaning').value;
+                const example = document.getElementById('vocabExample').value;
+                const category = document.getElementById('vocabCategory').value;
+
+                APP.vocab.push({
+                    id: Date.now(),
+                    word,
+                    meaning,
+                    example,
+                    category,
+                    date: new Date().toISOString().split('T')[0]
+                });
+
+                APP.save();
+                e.target.reset();
+                updateDashboard();
+                alert('✅ Kata berhasil ditambahkan!');
+            });
+
+            // Grammar form
+            document.getElementById('grammarForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('grammarName').value;
+                const desc = document.getElementById('grammarDesc').value;
+                const examples = document.getElementById('grammarExamples').value.split('\n').filter(x => x.trim());
+
+                APP.grammar.push({
+                    id: Date.now(),
+                    name,
+                    description: desc,
+                    examples,
+                    date: new Date().toISOString().split('T')[0]
+                });
+
+                APP.save();
+                e.target.reset();
+                updateDashboard();
+                alert('✅ Pola grammar berhasil ditambahkan!');
+            });
+
+            // Speaking form
+            document.getElementById('speakingForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const duration = document.getElementById('speakingDuration').value;
+                const topic = document.getElementById('speakingTopic').value;
+                const partner = document.getElementById('speakingPartner').value;
+                const notes = document.getElementById('speakingNotes').value;
+
+                APP.speaking.push({
+                    id: Date.now(),
+                    duration,
+                    topic,
+                    partner,
+                    notes,
+                    date: new Date().toISOString().split('T')[0]
+                });
+
+                APP.save();
+                e.target.reset();
+                updateDashboard();
+                alert('✅ Sesi speaking berhasil dicatat!');
+            });
+
+            // Vocab search
+            document.getElementById('vocabSearch').addEventListener('input', (e) => {
+                const search = e.target.value.toLowerCase();
+                const tbody = document.getElementById('vocabTableBody');
+                const rows = tbody.querySelectorAll('tr');
+
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(search) ? '' : 'none';
+                });
+            });
+        }
+
+        // Delete functions
+        function deleteVocab(id) {
+            if (confirm('Hapus kata ini?')) {
+                APP.vocab = APP.vocab.filter(v => v.id !== id);
+                APP.save();
+                updateDashboard();
+            }
+        }
+
+        function deleteGrammar(id) {
+            if (confirm('Hapus pola grammar ini?')) {
+                APP.grammar = APP.grammar.filter(g => g.id !== id);
+                APP.save();
+                updateDashboard();
+            }
+        }
+
+        function deleteSpeaking(id) {
+            if (confirm('Hapus sesi speaking ini?')) {
+                APP.speaking = APP.speaking.filter(s => s.id !== id);
+                APP.save();
+                updateDashboard();
+            }
+        }
+
+        // Start app
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
